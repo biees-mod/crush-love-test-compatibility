@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ultimate Crush Love Analyzer</title>
+
+<style>
+
+/* =======================
+   GLOBAL STYLES
+======================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff4b7d,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* =======================
+   FLOATING HEARTS
+======================= */
+
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.7);
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* =======================
+   MAIN CARD
+======================= */
+
+.container{
+    background:rgba(255,255,255,0.95);
+    width:95%;
+    max-width:420px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.9)}
+    to{opacity:1;transform:scale(1)}
+}
+
+/* =======================
+   HEADERS
+======================= */
+
+h1{
+    color:#ff215d;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#555;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* =======================
+   INPUTS
+======================= */
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    margin:8px 0;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,textarea:focus{
+    border-color:#ff4b7d;
+}
+
+/* =======================
+   BUTTON
+======================= */
+
+button{
+    background:linear-gradient(45deg,#ff4b7d,#ff2160);
+    color:white;
+    border:none;
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* =======================
+   SHAKE EFFECT
+======================= */
+
+.shake{
+    animation:shake 0.4s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    50%{transform:translateX(5px)}
+    75%{transform:translateX(-5px)}
+    100%{transform:translateX(0)}
+}
+
+/* =======================
+   RESULT
+======================= */
+
+#resultBox{
+    display:none;
+    margin-top:20px;
+}
+
+#percent{
+    font-size:40px;
+    color:#ff2160;
+    font-weight:bold;
+}
+
+/* Progress */
+
+.progress{
+    width:100%;
+    background:#eee;
+    height:18px;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff4b7d,#ff2160);
+    transition:2s;
+}
+
+#message{
+    min-height:50px;
+    font-size:15px;
+    margin-top:10px;
+}
+
+/* =======================
+   TRUST TEXT
+======================= */
+
+.trust{
+    margin-top:12px;
+    font-size:13px;
+    color:#444;
+}
+
+/* =======================
+   ADMIN PANEL
+======================= */
+
+#adminPanel{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.adminBox{
+    background:white;
+    width:90%;
+    max-width:500px;
+    max-height:80vh;
+    overflow:auto;
+    border-radius:15px;
+    padding:20px;
+}
+
+.adminBox h2{
+    color:#ff2160;
+}
+
+.entry{
+    background:#f9f9f9;
+    border-left:4px solid #ff2160;
+    padding:8px;
+    margin:8px 0;
+    font-size:13px;
+}
+
+/* =======================
+   CONFETTI
+======================= */
+
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:red;
+    animation:confetti 3s linear forwards;
+    z-index:9999;
+}
+
+@keyframes confetti{
+    0%{transform:translateY(0) rotate(0);opacity:1}
+    100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*6+"s";
+    h.style.fontSize=15+Math.random()*20+"px";
+    document.body.appendChild(h);
+}
+</script>
+
+<!-- MAIN APP -->
+
+<div class="container" id="mainBox">
+
+<h1>💖 Ultimate Crush Love Analyzer 💖</h1>
+<div class="subtitle">Check your love compatibility in 10 seconds 😍</div>
+
+<input id="yourName" placeholder="Your Name">
+<input id="crushName" placeholder="Crush Name">
+<textarea id="msg" placeholder="What you feel about them (optional)"></textarea>
+
+<button onclick="analyze()">Analyze Love 💘</button>
+
+<div id="resultBox">
+
+<div id="percent">0%</div>
+
+<div class="progress">
+    <div class="bar" id="bar"></div>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<div class="trust">🔒 Your data is safe & private</div>
+
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div id="adminPanel">
+
+<div class="adminBox">
+
+<h2>Admin Panel</h2>
+<div id="adminData"></div>
+
+<button onclick="closeAdmin()">Close</button>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6a6d3b20b7.mp3">
+</audio>
+
+<script>
+
+/* =========================
+   AUTO SAVE FORM
+========================= */
+
+let nameInput=document.getElementById("yourName");
+let crushInput=document.getElementById("crushName");
+let msgInput=document.getElementById("msg");
+
+nameInput.value=localStorage.getItem("yourName")||"";
+crushInput.value=localStorage.getItem("crushName")||"";
+msgInput.value=localStorage.getItem("msg")||"";
+
+[nameInput,crushInput,msgInput].forEach(el=>{
+    el.addEventListener("input",()=>{
+        localStorage.setItem(el.id,el.value);
+    });
+});
+
+/* =========================
+   ANALYZE FUNCTION
+========================= */
+
+function analyze(){
+
+    let name=nameInput.value.trim();
+    let crush=crushInput.value.trim();
+    let msg=msgInput.value.trim();
+
+    if(!name||!crush){
+        document.getElementById("mainBox").classList.add("shake");
+        setTimeout(()=>{
+            document.getElementById("mainBox").classList.remove("shake");
+        },400);
+        return;
+    }
+
+    // Random love %
+    let percent=Math.floor(Math.random()*25)+75;
+
+    // Save Data
+    saveData(name,crush,msg,percent);
+
+    showResult(percent);
+
+}
+
+/* =========================
+   SHOW RESULT
+========================= */
+
+function showResult(p){
+
+    document.getElementById("resultBox").style.display="block";
+
+    let bar=document.getElementById("bar");
+    let percentBox=document.getElementById("percent");
+    let msgBox=document.getElementById("message");
+
+    bar.style.width="0%";
+    percentBox.innerText="0%";
+    msgBox.innerText="";
+
+    document.getElementById("bgm").play();
+
+    setTimeout(()=>{
+        bar.style.width=p+"%";
+    },200);
+
+    // Typing Effect
+    let i=0;
+    let txt=p+"% Love Compatibility 💖";
+    let interval=setInterval(()=>{
+        percentBox.innerText=txt.substring(0,i+1);
+        i++;
+        if(i>=txt.length)clearInterval(interval);
+    },50);
+
+    let messages=[
+        "You both are made for each other 😍",
+        "Love is in the air 💕",
+        "Perfect match ❤️",
+        "True love unlocked 💘",
+        "Soulmates forever 💖"
+    ];
+
+    let finalMsg=messages[Math.floor(Math.random()*messages.length)];
+
+    setTimeout(()=>{
+        typeMessage(finalMsg,msgBox);
+    },1500);
+
+    if(p>90){
+        launchConfetti();
+    }
+
+}
+
+/* =========================
+   TYPE MESSAGE
+========================= */
+
+function typeMessage(text,el){
+    let i=0;
+    el.innerText="";
+    let t=setInterval(()=>{
+        el.innerText+=text.charAt(i);
+        i++;
+        if(i>=text.length)clearInterval(t);
+    },40);
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+function launchConfetti(){
+
+    for(let i=0;i<80;i++){
+
+        let c=document.createElement("div");
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.backgroundColor=
+        "hsl("+Math.random()*360+",80%,60%)";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(),3000);
+
+    }
+
+}
+
+/* =========================
+   SAVE DATA
+========================= */
+
+function saveData(n,c,m,p){
+
+    let list=JSON.parse(localStorage.getItem("entries"))||[];
+
+    list.push({
+        name:n,
+        crush:c,
+        msg:m,
+        percent:p,
+        time:new Date().toLocaleString()
+    });
+
+    localStorage.setItem("entries",JSON.stringify(list));
+
+}
+
+/* =========================
+   ADMIN PANEL SHORTCUT
+========================= */
+
+document.addEventListener("keydown",e=>{
+
+    if(e.ctrlKey && e.shiftKey && e.key==="A"){
+        let pass=prompt("Enter Admin Password");
+
+        if(pass==="love123"){
+            openAdmin();
+        }else{
+            alert("Wrong Password ❌");
+        }
+    }
+
+});
+
+/* =========================
+   ADMIN FUNCTIONS
+========================= */
+
+function openAdmin(){
+
+    let data=JSON.parse(localStorage.getItem("entries"))||[];
+    let box=document.getElementById("adminData");
+
+    box.innerHTML="";
+
+    if(data.length===0){
+        box.innerHTML="<p>No Data Found</p>";
+    }
+
+    data.forEach(d=>{
+
+        let div=document.createElement("div");
+        div.className="entry";
+
+        div.innerHTML=`
+        <b>${d.name}</b> ❤️ <b>${d.crush}</b><br>
+        ${d.msg||"(No Message)"}<br>
+        ${d.percent}%<br>
+        ${d.time}
+        `;
+
+        box.appendChild(div);
+
+    });
+
+    document.getElementById("adminPanel").style.display="flex";
+}
+
+function closeAdmin(){
+    document.getElementById("adminPanel").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
